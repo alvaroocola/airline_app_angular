@@ -1,0 +1,26 @@
+server {
+    listen 3000;
+    root /usr/share/nginx/html;
+    add_header X-Content-Type-Options nosniff;
+
+    location /api/flightsService/ {
+        proxy_pass ${FLIGHT_SERVICE_URL}/;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+    location /api/ticketsService/ {
+        proxy_pass ${TICKET_SERVICE_URL}/;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+    # Solo se expone la tokenización de tarjetas de payment-service.
+    location = /api/paymentsService/tokens {
+        proxy_pass ${PAYMENT_SERVICE_URL}/payments/tokens;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+    location /api/ {
+        return 404;
+    }
+    # Aplicación de una sola página: cualquier otra ruta la resuelve Angular.
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
