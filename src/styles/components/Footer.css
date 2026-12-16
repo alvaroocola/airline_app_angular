@@ -1,0 +1,8 @@
+.Footer-footer { margin-top: var(--sp-12); background: var(--c-surface); border-top: 1px solid var(--c-border-soft); }
+.Footer-inner {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: var(--sp-6) var(--gutter);
+  color: var(--c-text-2);
+  font-size: var(--fs-sm);
+}

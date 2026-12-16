@@ -1,0 +1,30 @@
+.Header-header { background: var(--c-brand); color: var(--c-on-brand); }
+.Header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  max-width: var(--container);
+  min-height: 3.5rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.Header-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--target);
+  color: var(--c-on-brand);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  text-decoration: none;
+}
+.Header-brand:hover { color: var(--c-on-brand); }
+.Header-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  color: var(--c-on-brand);
+  font-weight: 600;
+}
+.Header-link:hover { color: var(--c-on-brand); text-decoration-thickness: 2px; }

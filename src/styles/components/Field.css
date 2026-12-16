@@ -1,0 +1,47 @@
+.Field-field { display: flex; flex-direction: column; gap: var(--sp-1); min-width: 0; }
+.Field-label { font-weight: 600; font-size: var(--fs-sm); }
+.Field-optional { font-weight: 400; color: var(--c-text-2); }
+
+.Field-control {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.5rem 0.75rem;
+  background: var(--c-surface);
+  color: var(--c-text);
+  border: 1.5px solid var(--c-border-ui);
+  border-radius: var(--radius-sm);
+  font-size: 1rem; /* 16 px: evita el zoom automático en móviles */
+}
+.Field-control::placeholder { color: var(--c-text-2); opacity: 1; }
+.Field-control:disabled { background: var(--c-disabled-bg); color: var(--c-text-2); }
+select.Field-control {
+  appearance: none;
+  padding-inline-end: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23595959' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+}
+.Field-invalid { border: 2px solid var(--c-error); }
+
+.Field-help { font-size: var(--fs-sm); color: var(--c-text-2); }
+.Field-error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-error);
+}
+.Field-errorIcon {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.1rem;
+  border-radius: 50%;
+  background: var(--c-error);
+  color: var(--c-on-brand);
+  font-size: 0.75rem;
+  line-height: 1;
+}

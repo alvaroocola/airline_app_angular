@@ -1,0 +1,143 @@
+/* Tokens de diseño. Los colores cumplen WCAG 2.2 AA (ver docs/ACCESIBILIDAD-REDISENO.md del repositorio airline).
+   Regla: los componentes usan solo var(--...), nunca colores sueltos. */
+:root {
+  /* Texto y fondos */
+  --c-text: #1a1a1a;
+  --c-text-2: #595959;
+  --c-bg: #f5f5f5;
+  --c-surface: #ffffff;
+  --c-border-soft: #c9ced6; /* solo decorativo */
+  --c-border-ui: #767676; /* campos y controles (≥3:1) */
+  --c-on-brand: #ffffff; /* texto sobre fondos de marca u oscuros */
+  --c-disabled-bg: #e3e3e3;
+  --c-disabled-border: #c4c4c4;
+  --c-skeleton: #e4e4e4;
+  --c-skeleton-hi: #efefef;
+
+  /* Marca */
+  --c-brand: #16396f;
+  --c-brand-hover: #0e2a55;
+  --c-link: #16396f;
+  --c-link-hover: #0e2a55;
+  --c-danger: #b22a2e;
+  --c-danger-hover: #8f2024;
+
+  /* Foco */
+  --c-focus: #005fcc;
+  --c-focus-gap: #ffffff;
+
+  /* Estados */
+  --c-error: #b22a2e;
+  --c-error-bg: #fdecec;
+  --c-success: #1e6b3a;
+  --c-success-bg: #e8f5ec;
+  --c-warn: #7a4b00;
+  --c-warn-bg: #fff4d6;
+  --c-info: #16396f;
+  --c-info-bg: #e9eff9;
+
+  /* Asientos */
+  --c-seat-free-bg: #e6f4f1;
+  --c-seat-free-border: #2f6f6d;
+  --c-seat-sel-bg: #16396f;
+  --c-seat-sel-text: #ffffff;
+  --c-seat-occ-bg: #ededed;
+  --c-seat-occ-text: #595959;
+  --c-seat-occ-border: #767676;
+
+  /* Tamaños de objetivo */
+  --target-min: 24px;
+  --target: 44px;
+
+  /* Tipografía */
+  --font-sans: 'Geist', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: 1.75rem;
+
+  /* Espaciado (base 4) */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+  --sp-12: 3rem;
+  --sp-16: 4rem;
+
+  /* Forma */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 3px rgba(22, 32, 46, 0.12);
+  --shadow-md: 0 4px 12px rgba(22, 32, 46, 0.14);
+  --shadow-lg: 0 12px 32px rgba(22, 32, 46, 0.2);
+
+  --container: 70rem;
+  --gutter: 1rem;
+}
+
+@media (min-width: 48em) {
+  :root {
+    --gutter: 1.5rem;
+  }
+}
+
+/*
+ * Modo oscuro: sigue la preferencia del sistema (prefers-color-scheme). Cada par de colores se comprobó con
+ * contraste ≥ 4,5:1 para texto y ≥ 3:1 para bordes de controles, y la suite de accesibilidad recorre todo el
+ * flujo también en oscuro. La marca pasa a un azul claro: sirve de texto sobre fondo oscuro y de fondo de botón
+ * con texto oscuro (--c-on-brand).
+ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --c-text: #ececec;
+    --c-text-2: #b4bac3;
+    --c-bg: #121417;
+    --c-surface: #1b1f24;
+    --c-border-soft: #3a414b;
+    --c-border-ui: #8b93a0;
+    --c-on-brand: #0b1b36;
+    --c-disabled-bg: #2a2f36;
+    --c-disabled-border: #3d444d;
+    --c-skeleton: #2a2f36;
+    --c-skeleton-hi: #343a42;
+
+    --c-brand: #8fb4ff;
+    --c-brand-hover: #b3ccff;
+    --c-link: #9ec0ff;
+    --c-link-hover: #c4d8ff;
+    --c-danger: #ff9a9d;
+    --c-danger-hover: #ffb8ba;
+
+    --c-focus: #7ab0ff;
+    --c-focus-gap: #121417;
+
+    --c-error: #ff9a9d;
+    --c-error-bg: #3a1a1c;
+    --c-success: #7fd9a0;
+    --c-success-bg: #14301f;
+    --c-warn: #ffc766;
+    --c-warn-bg: #3a2c0c;
+    --c-info: #9ec0ff;
+    --c-info-bg: #1a2a45;
+
+    --c-seat-free-bg: #17302d;
+    --c-seat-free-border: #5fbdb8;
+    --c-seat-sel-bg: #8fb4ff;
+    --c-seat-sel-text: #0b1b36;
+    --c-seat-occ-bg: #262b31;
+    --c-seat-occ-text: #b4bac3;
+    --c-seat-occ-border: #8b93a0;
+
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.55);
+    --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.65);
+  }
+}

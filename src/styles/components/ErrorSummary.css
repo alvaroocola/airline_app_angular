@@ -1,0 +1,10 @@
+.ErrorSummary-summary {
+  padding: var(--sp-4);
+  background: var(--c-error-bg);
+  border: 2px solid var(--c-error);
+  border-radius: var(--radius);
+}
+.ErrorSummary-summary:focus { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+.ErrorSummary-title { font-size: var(--fs-lg); color: var(--c-error); margin-bottom: var(--sp-2); }
+.ErrorSummary-summary ul { display: grid; gap: var(--sp-1); padding-inline-start: var(--sp-4); list-style: disc; }
+.ErrorSummary-summary a { color: var(--c-text); font-weight: 600; }

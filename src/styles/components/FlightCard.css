@@ -1,0 +1,86 @@
+.FlightCard-card {
+  list-style: none;
+  display: grid;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-soft);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.FlightCard-times { display: flex; align-items: center; gap: var(--sp-3); }
+.FlightCard-point { display: grid; gap: 2px; min-width: 4.5rem; }
+.FlightCard-arrival { text-align: end; }
+.FlightCard-time { font-size: var(--fs-xl); font-weight: 700; line-height: 1.2; }
+.FlightCard-offset { font-size: var(--fs-xs); font-weight: 600; color: var(--c-warn); }
+.FlightCard-code { font-size: var(--fs-sm); font-weight: 600; color: var(--c-text-2); letter-spacing: 0.04em; }
+
+.FlightCard-path { flex: 1; display: grid; justify-items: center; gap: var(--sp-1); min-width: 0; }
+.FlightCard-duration { font-size: var(--fs-xs); color: var(--c-text-2); }
+.FlightCard-line { width: 100%; height: 2px; background: var(--c-border-ui); border-radius: 1px; }
+
+.FlightCard-flightNumber { font-size: var(--fs-sm); color: var(--c-text-2); }
+
+.FlightCard-fares { display: grid; gap: var(--sp-2); }
+
+.FlightCard-fare { display: flex; position: relative; }
+/* El radio real queda accesible pero invisible; la tarjeta de tarifa hace de control. */
+.FlightCard-radio {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.FlightCard-fareBody {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: var(--sp-3);
+  min-height: 4rem; /* 64 px en móvil */
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--c-border-ui);
+  border-radius: var(--radius);
+  background: var(--c-surface);
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.FlightCard-fareName { min-height: 1.5em; }
+.FlightCard-fare:hover .FlightCard-fareBody { border-color: var(--c-brand); }
+.FlightCard-radio:checked + .FlightCard-fareBody {
+  border: 2px solid var(--c-brand);
+  background: var(--c-info-bg);
+  padding: calc(var(--sp-3) - 1px) calc(var(--sp-4) - 1px);
+}
+.FlightCard-radio:focus-visible + .FlightCard-fareBody {
+  outline: 3px solid var(--c-focus);
+  outline-offset: 2px;
+}
+.FlightCard-fareName { font-weight: 600; }
+.FlightCard-badge { color: var(--c-success); font-weight: 700; }
+.FlightCard-price { grid-column: 2; grid-row: 1; font-size: var(--fs-lg); font-weight: 700; text-align: end; }
+.FlightCard-per { grid-column: 1; font-size: var(--fs-xs); color: var(--c-text-2); }
+.FlightCard-check {
+  position: absolute;
+  inset-block-start: var(--sp-2);
+  inset-inline-end: var(--sp-2);
+  display: none;
+}
+
+@media (min-width: 48em) {
+  .FlightCard-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; gap: var(--sp-4); }
+  .FlightCard-times { grid-column: 1; }
+  .FlightCard-flightNumber { grid-column: 1; }
+  .FlightCard-fares { grid-column: 2; grid-row: 1 / span 2; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; }
+  .FlightCard-fareBody { min-height: 5.5rem; grid-template-columns: 1fr; justify-items: start; align-content: center; }
+  .FlightCard-price { grid-column: 1; grid-row: auto; text-align: start; }
+  .FlightCard-check { display: block; }
+}
+
+@media (forced-colors: active) {
+  .FlightCard-radio:checked + .FlightCard-fareBody { border: 3px solid Highlight; }
+}

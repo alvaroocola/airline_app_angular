@@ -1,0 +1,15 @@
+/* Estructura común de las pantallas de formulario (pasajeros y pago). */
+.FormPage-form { display: grid; gap: var(--sp-4); }
+.FormPage-actions {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--sp-3);
+  margin-top: var(--sp-2);
+}
+.FormPage-actions > * { width: 100%; }
+.FormPage-aviso { scroll-margin-top: var(--sp-4); }
+
+@media (min-width: 48em) {
+  .FormPage-actions { flex-direction: row; justify-content: space-between; }
+  .FormPage-actions > * { width: auto; min-width: 12rem; }
+}

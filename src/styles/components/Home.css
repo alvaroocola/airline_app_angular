@@ -1,0 +1,14 @@
+.Home-zones {
+  display: grid;
+  gap: var(--sp-8);
+  margin-top: var(--sp-6);
+}
+
+/* Dos columnas desde 1024 px: búsqueda más ancha que la consulta de reserva */
+@media (min-width: 64em) {
+  .Home-zones {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+    gap: var(--sp-8);
+  }
+}

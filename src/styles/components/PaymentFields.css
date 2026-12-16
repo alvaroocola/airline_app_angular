@@ -1,0 +1,70 @@
+/* Estilos compartidos por ContactForm y CardForm. */
+.PaymentFields-group {
+  display: grid;
+  gap: var(--sp-4);
+  min-width: 0;
+  margin: 0;
+  padding: var(--sp-4);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-soft);
+  border-radius: var(--radius);
+}
+.PaymentFields-legend { padding-inline: var(--sp-2); font-weight: 700; font-size: var(--fs-lg); }
+
+.PaymentFields-phone, .PaymentFields-pair { display: grid; gap: var(--sp-4); }
+.PaymentFields-note { color: var(--c-text-2); font-size: var(--fs-sm); }
+
+.PaymentFields-choices { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.PaymentFields-choice { position: relative; }
+.PaymentFields-choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.PaymentFields-choice label {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--target);
+  padding: var(--sp-2) var(--sp-4);
+  background: var(--c-surface);
+  color: var(--c-brand);
+  border: 2px solid var(--c-border-ui);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+}
+/* Indicador que no depende del color: círculo vacío o marca ✓ */
+.PaymentFields-choice label::before {
+  content: '';
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+.PaymentFields-choice input:checked + label { background: var(--c-brand); border-color: var(--c-brand); color: var(--c-seat-sel-text); }
+.PaymentFields-choice input:checked + label::before {
+  content: '✓';
+  display: grid;
+  place-items: center;
+  background: var(--c-surface);
+  color: var(--c-brand);
+  font-size: 0.8rem;
+  line-height: 1;
+}
+.PaymentFields-choice input:hover:not(:checked) + label { background: var(--c-info-bg); }
+.PaymentFields-choice input:checked:hover + label { background: var(--c-brand-hover); }
+.PaymentFields-choice input:focus-visible + label {
+  outline: 3px solid var(--c-focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--c-focus-gap);
+}
+
+@media (min-width: 48em) {
+  .PaymentFields-phone { grid-template-columns: 12rem 1fr; }
+  .PaymentFields-pair { grid-template-columns: 1fr 1fr; }
+}

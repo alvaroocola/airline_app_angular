@@ -1,0 +1,35 @@
+.BookingCard-card {
+  display: grid;
+  gap: var(--sp-3);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-soft);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: var(--sp-4);
+}
+
+.BookingCard-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sp-1) var(--sp-4); }
+.BookingCard-title { font-size: var(--fs-lg); }
+.BookingCard-code { font-size: var(--fs-xl); color: var(--c-brand); }
+.BookingCard-flight { color: var(--c-text-2); font-size: var(--fs-sm); }
+
+.BookingCard-route { font-weight: 600; font-size: var(--fs-lg); }
+.BookingCard-date { color: var(--c-text-2); }
+
+.BookingCard-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: var(--sp-3);
+  margin: 0;
+}
+.BookingCard-details dt { font-size: var(--fs-sm); color: var(--c-text-2); }
+.BookingCard-details dd { font-weight: 600; }
+.BookingCard-passenger { grid-column: 1 / -1; }
+.BookingCard-noSeat { color: var(--c-warn); }
+
+@media (min-width: 48em) {
+  .BookingCard-card { padding: var(--sp-6); }
+}
+
+.BookingCard-canceled { color: var(--c-error); font-weight: 600; font-size: var(--fs-md); }
+.BookingCard-actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }

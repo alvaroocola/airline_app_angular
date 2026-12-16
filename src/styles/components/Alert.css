@@ -1,0 +1,29 @@
+.Alert-alert {
+  display: flex;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  color: var(--tone);
+  background: var(--tone-bg);
+  border: 2px solid var(--tone);
+  border-radius: var(--radius);
+}
+.Alert-icon {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--tone);
+  color: var(--c-on-brand);
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+.Alert-body { color: var(--c-text); min-width: 0; }
+.Alert-title { font-weight: 700; }
+.Alert-action { margin-top: var(--sp-2); }
+
+.Alert-error { --tone: var(--c-error); --tone-bg: var(--c-error-bg); }
+.Alert-warning { --tone: var(--c-warn); --tone-bg: var(--c-warn-bg); }
+.Alert-success { --tone: var(--c-success); --tone-bg: var(--c-success-bg); }
+.Alert-info { --tone: var(--c-info); --tone-bg: var(--c-info-bg); }

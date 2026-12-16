@@ -1,0 +1,24 @@
+.BookingCode-box {
+  display: grid;
+  justify-items: start;
+  gap: var(--sp-2);
+  padding: var(--sp-4);
+  background: var(--c-info-bg);
+  border: 2px solid var(--c-brand);
+  border-radius: var(--radius);
+}
+.BookingCode-label { font-size: var(--fs-sm); font-weight: 600; color: var(--c-text-2); }
+.BookingCode-code {
+  max-width: 100%;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.BookingCode-message { min-height: 1.5em; font-size: var(--fs-sm); font-weight: 600; color: var(--c-text); }
+
+@media (min-width: 48em) {
+  .BookingCode-code { font-size: 2rem; }
+}

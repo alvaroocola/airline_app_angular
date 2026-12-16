@@ -1,0 +1,29 @@
+.Seat-seat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  gap: 0;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.1;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  overflow: hidden;
+}
+.Seat-id { font-variant-numeric: tabular-nums; }
+.Seat-tag { font-size: 0.6875rem; font-weight: 700; }
+.Seat-icon { position: absolute; inset-block-start: 1px; inset-inline-end: 1px; inline-size: 11px; block-size: 11px; }
+
+.Seat-free { background: var(--c-seat-free-bg); border: 2px solid var(--c-seat-free-border); color: var(--c-text); }
+.Seat-selected { background: var(--c-seat-sel-bg); border: 3px solid var(--c-brand); color: var(--c-seat-sel-text); font-weight: 800; }
+.Seat-other { background: var(--c-seat-free-bg); border: 3px double var(--c-brand); color: var(--c-text); }
+.Seat-occupied { background: var(--c-seat-occ-bg); border: 2px dashed var(--c-seat-occ-border); color: var(--c-seat-occ-text); cursor: not-allowed; }
+
+@media (forced-colors: active) {
+  .Seat-selected { border-color: Highlight; forced-color-adjust: none; background: Highlight; color: HighlightText; }
+}

@@ -1,0 +1,36 @@
+.Button-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: var(--target);
+  min-width: var(--target);
+  padding: 0.625rem 1.25rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.Button-full { width: 100%; }
+
+.Button-primary { background: var(--c-brand); color: var(--c-on-brand); }
+.Button-primary:hover:not(:disabled) { background: var(--c-brand-hover); }
+
+.Button-secondary { background: var(--c-surface); color: var(--c-brand); border-color: var(--c-brand); }
+.Button-secondary:hover:not(:disabled) { background: var(--c-info-bg); }
+
+.Button-danger { background: var(--c-danger); color: var(--c-on-brand); }
+.Button-danger:hover:not(:disabled) { background: var(--c-danger-hover); }
+
+.Button-link { background: none; color: var(--c-link); padding-inline: var(--sp-2); text-decoration: underline; text-underline-offset: 2px; }
+.Button-link:hover:not(:disabled) { color: var(--c-link-hover); }
+
+.Button-button:disabled { background: var(--c-disabled-bg); color: var(--c-text-2); border-color: var(--c-disabled-border); }
+.Button-link:disabled { background: none; border-color: transparent; }
+
+@media (forced-colors: active) {
+  .Button-button { border-color: ButtonText; }
+  .Button-button:disabled { border-color: GrayText; color: GrayText; }
+}

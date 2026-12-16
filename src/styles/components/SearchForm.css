@@ -1,0 +1,51 @@
+.SearchForm-card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-soft);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: var(--sp-4);
+}
+
+.SearchForm-heading { margin-bottom: var(--sp-4); }
+
+.SearchForm-form { display: grid; gap: var(--sp-6); }
+
+.SearchForm-group { border: 0; margin: 0; padding: 0; min-width: 0; }
+.SearchForm-legend { font-weight: 600; font-size: var(--fs-sm); padding: 0; margin-bottom: var(--sp-2); }
+
+.SearchForm-choices { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); }
+.SearchForm-choice { display: flex; align-items: center; gap: var(--sp-3); min-height: var(--target); }
+.SearchForm-choice input { width: 24px; height: 24px; margin: 0; flex: none; accent-color: var(--c-brand); }
+.SearchForm-choice label { display: flex; align-items: center; min-height: var(--target); cursor: pointer; }
+
+.SearchForm-loading { display: grid; gap: var(--sp-3); }
+.SearchForm-loadingText { color: var(--c-text-2); font-size: var(--fs-sm); }
+
+.SearchForm-cities { display: grid; gap: var(--sp-3); align-items: end; }
+.SearchForm-swap { justify-self: start; min-width: var(--target); }
+
+.SearchForm-dates { display: grid; gap: var(--sp-4); }
+
+/* El selector de fechas trae su propio contenedor en línea: se ajusta al ancho del campo */
+.SearchForm-dates .react-datepicker-wrapper,
+.SearchForm-dates .react-datepicker__input-container { display: block; width: 100%; }
+.SearchForm-pickerWrapper { display: block; width: 100%; }
+
+.SearchForm-dates .react-datepicker { font-family: var(--font-sans); border-color: var(--c-border-soft); }
+.SearchForm-dates .react-datepicker__header { background: var(--c-info-bg); border-bottom-color: var(--c-border-soft); }
+.SearchForm-dates .react-datepicker__day--selected,
+.SearchForm-dates .react-datepicker__day--keyboard-selected,
+.SearchForm-dates .react-datepicker__day--in-range { background: var(--c-brand); color: var(--c-surface); }
+.SearchForm-dates .react-datepicker__day:hover { background: var(--c-info-bg); color: var(--c-brand); }
+.SearchForm-dates .react-datepicker__day--disabled { color: var(--c-text-2); opacity: 0.55; }
+
+.SearchForm-stepper { display: inline-flex; align-items: center; gap: var(--sp-3); }
+.SearchForm-stepButton { min-width: var(--target); padding-inline: var(--sp-3); font-size: var(--fs-xl); }
+.SearchForm-count { min-width: 7rem; text-align: center; font-weight: 600; }
+
+@media (min-width: 48em) {
+  .SearchForm-card { padding: var(--sp-6); }
+  .SearchForm-cities { grid-template-columns: 1fr auto 1fr; }
+  .SearchForm-swap { justify-self: center; }
+  .SearchForm-dates { grid-template-columns: 1fr 1fr; }
+}

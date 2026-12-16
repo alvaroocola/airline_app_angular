@@ -1,0 +1,54 @@
+.Seats-screen { display: grid; gap: var(--sp-4); min-width: 0; }
+.Seats-legTitle { font-size: var(--fs-lg); }
+
+.Seats-layout { display: grid; gap: var(--sp-6); min-width: 0; }
+.Seats-side { display: grid; gap: var(--sp-4); align-content: start; min-width: 0; padding: var(--sp-4); background: var(--c-surface); border: 1px solid var(--c-border-soft); border-radius: var(--radius); }
+.Seats-mapCol { display: grid; gap: var(--sp-3); align-content: start; min-width: 0; }
+
+/* El mapa se desplaza dentro de su propio recuadro: la página no crece con las 27 filas. */
+.Seats-scroller {
+  max-block-size: 26rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--sp-2) var(--sp-2);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-soft);
+  border-radius: var(--radius);
+}
+@media (min-width: 48em) and (min-height: 40em) {
+  .Seats-scroller { max-block-size: calc(100dvh - 24rem); min-block-size: 22rem; }
+}
+
+.Seats-info { text-align: center; font-size: var(--fs-sm); color: var(--c-text-2); min-height: 1.5em; }
+.Seats-notice { text-align: center; font-weight: 600; min-height: 1.5em; }
+
+/* Barra de acción fija al pie de la ventana: total, aviso de lo que falta y botones siempre a la vista. */
+.Seats-footer {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 5;
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-soft);
+  border-radius: var(--radius);
+  box-shadow: 0 -4px 12px rgb(0 0 0 / 0.08);
+}
+.Seats-status { display: grid; gap: 2px; min-width: 0; }
+.Seats-total { margin: 0; color: var(--c-text-2); }
+.Seats-help { margin: 0; min-height: 1.5em; font-weight: 600; color: var(--c-warn); }
+.Seats-actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+
+@media (max-width: 47.99em) {
+  .Seats-footer { padding: var(--sp-2) var(--sp-3); }
+  .Seats-actions { flex-wrap: nowrap; }
+  .Seats-actions > :last-child { flex: 1; }
+}
+
+@media (min-width: 48em) {
+  .Seats-layout { grid-template-columns: minmax(16rem, 19rem) minmax(0, 1fr); align-items: start; }
+  .Seats-side { position: sticky; top: var(--sp-4); }
+  .Seats-footer { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--sp-6); }
+  .Seats-actions { flex-wrap: nowrap; justify-content: flex-end; }
+}

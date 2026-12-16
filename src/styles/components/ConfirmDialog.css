@@ -1,0 +1,17 @@
+.ConfirmDialog-dialog {
+  width: min(28rem, calc(100vw - 2rem));
+  padding: var(--sp-6);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--c-surface);
+  color: var(--c-text);
+  box-shadow: var(--shadow-lg);
+}
+.ConfirmDialog-dialog::backdrop { background: rgba(26, 26, 26, 0.6); }
+.ConfirmDialog-title { font-size: var(--fs-xl); margin-bottom: var(--sp-2); }
+.ConfirmDialog-description { color: var(--c-text-2); margin-bottom: var(--sp-6); }
+.ConfirmDialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--sp-3); }
+@media (max-width: 30em) {
+  .ConfirmDialog-actions { flex-direction: column-reverse; }
+  .ConfirmDialog-actions > * { width: 100%; }
+}

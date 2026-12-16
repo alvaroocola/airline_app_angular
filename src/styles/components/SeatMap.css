@@ -1,0 +1,54 @@
+/*
+ * Ancho del mapa a 320 px: 288 px útiles - 2 números de fila (18) - pasillo (24) - 8 huecos (2) = 212 px
+ * entre 6 asientos ≈ 35 px (cumple 24 px de WCAG 2.5.8). A 375 px salen ≈ 44 px; desde 480 px, 44 px fijos.
+ */
+.SeatMap-map {
+  display: grid;
+  gap: 2px;
+  inline-size: 100%;
+  max-inline-size: 24rem;
+  margin-inline: auto;
+}
+.SeatMap-sticky {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  display: grid;
+  gap: 2px;
+  padding-block-start: var(--sp-2);
+  background: var(--c-surface);
+}
+.SeatMap-front {
+  justify-self: center;
+  margin-block-end: var(--sp-2);
+  padding: var(--sp-1) var(--sp-4);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--c-text-2);
+  border-block-end: 3px solid var(--c-border-ui);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.SeatMap-row {
+  display: grid;
+  grid-template-columns: 18px repeat(3, minmax(0, 44px)) 24px repeat(3, minmax(0, 44px)) 18px;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+}
+.SeatMap-cell { display: block; min-inline-size: 0; grid-row: 1; }
+.SeatMap-num {
+  grid-column: 1;
+  grid-row: 1;
+  text-align: center;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--c-text-2);
+}
+.SeatMap-letter { text-align: center; font-size: var(--fs-sm); font-weight: 700; color: var(--c-text); }
+.SeatMap-skeleton { display: grid; }
+
+@media (min-width: 30em) {
+  .SeatMap-map, .SeatMap-row { gap: 4px; }
+  .SeatMap-row { grid-template-columns: 24px repeat(3, minmax(0, 44px)) 32px repeat(3, minmax(0, 44px)) 24px; }
+}

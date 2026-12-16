@@ -1,0 +1,9 @@
+.Spinner-wrap { display: inline-flex; }
+.Spinner-spinner {
+  display: inline-block;
+  border: 3px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }

@@ -1,0 +1,30 @@
+.LegTabs-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.LegTabs-tab {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-1);
+  min-height: var(--target);
+  padding: var(--sp-3);
+  text-align: start;
+  background: var(--c-surface);
+  color: var(--c-brand);
+  border: 2px solid var(--c-border-ui);
+  border-block-end-width: 2px;
+}
+.LegTabs-tab:first-child { border-start-start-radius: var(--radius-sm); border-end-start-radius: var(--radius-sm); }
+.LegTabs-tab:last-child { border-start-end-radius: var(--radius-sm); border-end-end-radius: var(--radius-sm); border-inline-start-width: 0; }
+.LegTabs-selected {
+  background: var(--c-brand);
+  color: var(--c-surface);
+  border-color: var(--c-brand);
+  box-shadow: inset 0 -4px 0 var(--c-focus-gap);
+}
+.LegTabs-label { font-size: var(--fs-sm); font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.LegTabs-badge { font-size: var(--fs-xs); font-weight: 600; }
+.LegTabs-selected .LegTabs-badge { color: var(--c-surface); }
+.LegTabs-done { color: var(--c-success); }
+.LegTabs-pending { color: var(--c-warn); }
+
+@media (forced-colors: active) {
+  .LegTabs-selected { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
+}

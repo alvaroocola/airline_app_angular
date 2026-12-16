@@ -1,0 +1,24 @@
+.ReservationLookup-section {
+  display: grid;
+  gap: var(--sp-4);
+  align-content: start;
+}
+
+.ReservationLookup-form {
+  display: grid;
+  gap: var(--sp-3);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-soft);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: var(--sp-4);
+}
+
+.ReservationLookup-results { display: grid; gap: var(--sp-4); }
+.ReservationLookup-results:empty { display: none; }
+
+.ReservationLookup-count { font-weight: 600; }
+
+@media (min-width: 48em) {
+  .ReservationLookup-form { padding: var(--sp-6); }
+}
