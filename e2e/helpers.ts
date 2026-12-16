@@ -13,7 +13,12 @@ const inputDate = (daysFromNow: number) => {
 };
 
 /** DNI de 8 dígitos único por prueba (el formulario exige 8 dígitos para el DNI). */
-export const uniqueDocument = () => `${String(Date.now()).slice(-6)}${Math.floor(Math.random() * 90 + 10)}`;
+// Dos llamadas en el mismo milisegundo comparten las seis primeras cifras: el contador garantiza que nunca coincidan.
+let documentCounter = Math.floor(Math.random() * 100);
+export const uniqueDocument = () => {
+  documentCounter = (documentCounter + 1) % 100;
+  return `${String(Date.now() % 1_000_000).padStart(6, '0')}${String(documentCounter).padStart(2, '0')}`;
+};
 
 export type Trip = 'one-way' | 'round-trip';
 
